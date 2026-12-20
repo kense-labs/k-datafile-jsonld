@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `a3bbc8e2a513e8dadcc3c95a2d8bf98b56057553`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `eb16add537108f253859717c3b9b915d11b8c60b`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为JSON-LD 链接数据文档展开校验器，检查 @context 与 @id 必填键并统计展开后的语义属性节点数。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 7 个，为假的有 9 个。
 - 输入边界为包含/缺失 @context/@id 与非法空文档共 16 组 JSON-LD 展开验证。
-- 契约文件 SHA-256 为 `fa324d8306df65271076357b5b5dfc46544cc66cfbfadd904c9f8bc72b50ca9e`。
+- 契约文件 SHA-256 为 `0a74cb8055a5e42e3c5fc561a207e23c626118777978f7adc728b549464bb048`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if core::find_sub(doc, 0, "@id") < 0 {` 改为 `    if false {` 后，第 3 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if datafile_jsonld_core::find_sub(doc, 0, "@id") < 0 {` 改为 `    if false {` 后，第 3 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
