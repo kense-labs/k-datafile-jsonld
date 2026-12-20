@@ -2,7 +2,7 @@
   "scope": "JSON-LD 链接数据文档展开校验器，检查 @context 与 @id 必填键并统计展开后的语义属性节点数。",
   "domain": "包含/缺失 @context/@id 与非法空文档共 16 组 JSON-LD 展开验证。",
   "mutant": [
-    "    if core::find_sub(doc, 0, \"@id\") < 0 {",
+    "    if datafile_jsonld_core::find_sub(doc, 0, \"@id\") < 0 {",
     "    if false {"
   ]
 }

@@ -1,4 +1,4 @@
-namespace core;
+namespace datafile_jsonld_core;
 
 import std;
 
