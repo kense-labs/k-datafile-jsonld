@@ -10,14 +10,14 @@ struct ExpandedDoc {
     property_count: i64  = 0,
 }
 
-fn jsonld_diagnostic(rc: i64) -> const u8[:] {
+inline fn jsonld_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "malformed_jsonld_object"; }
     if rc == 2 { return "missing_jsonld_context"; }
     return "missing_jsonld_id";
 }
 
-fn expand_document(doc: const u8[:]) -> ExpandedDoc {
+inline fn expand_document(doc: const u8[:]) -> ExpandedDoc {
     if doc.len < 2 || doc[0] != 123 || doc[doc.len - 1] != 125 {
         return ExpandedDoc { ok: false, rc: 1, .. };
     }
